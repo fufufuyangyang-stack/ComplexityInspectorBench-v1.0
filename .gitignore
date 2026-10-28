@@ -1,0 +1,4 @@
+# The test sets and results are downloaded by download_data.sh, not committed
+data/
+__pycache__/
+.DS_Store

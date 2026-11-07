@@ -3,9 +3,9 @@
 | Module | Content |
 |---|---|
 | [score_code_run.py](score_code_run.py) | per-problem scores of code complexity prediction: groups the result rows by solution and problem, and computes pass@k |
-| [analyze_results.py](analyze_results.py) | figures and a summary of the finished runs of both tasks: pass@1 per model (time and space; one figure per task), answers split by outcome against the ground truth (equivalent / higher / lower / unknown / parse error / unsupported; one figure per task), and the causes of parse errors and unsupported answers (one figure, both tasks); a model is shown once its time and space runs are finished (needs matplotlib) |
+| [analyze_results.py](analyze_results.py) | figures and a summary of the finished runs of both tasks: pass@1 per model (time and space; one figure per task), answers split by outcome against the ground truth (equivalent / higher / lower / incomparable / unknown / parse error / unsupported; one figure per task), and the causes of parse errors and unsupported answers (one figure, both tasks); a model is shown once its time and space runs are finished (needs matplotlib) |
 | [summarize_results.py](summarize_results.py) | one table of all runs: pass@1 of both tasks, time and space, per model and setting, and the shares of parse errors and unsupported answers (Markdown, optionally CSV) |
-| [score_problem_run.py](score_problem_run.py) | the answers of a problem complexity prediction run against the best known complexity: pass@1 and the counts of equivalent, lower, higher, unknown, parse error and unsupported answers (called by `run_problem_complexity_prediction.sh`) |
+| [score_problem_run.py](score_problem_run.py) | the answers of a problem complexity prediction run against the best known complexity: pass@1 and the counts of equivalent, lower, higher, incomparable, unknown, parse error and unsupported answers (called by `run_problem_complexity_prediction.sh`) |
 
 `run_code_complexity_prediction.sh` calls `score_code_run.py` after `eval.py`; it can also be run on its own (from
 the project root):

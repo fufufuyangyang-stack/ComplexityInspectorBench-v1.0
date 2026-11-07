@@ -14,7 +14,7 @@ src/complexity/README.md. The module has these sections:
                (numbers by their tokens), before any simplification.
 4. Normalization, in five passes that follow the levels of F (see section 4):
                1 constants, 2 exponentials, 3 factors to sums, 4 terms, 5 the expression.
-5. Comparison  relation(): equivalent, lower, higher or unknown; only proven
+5. Comparison  relation(): equivalent, lower, higher, incomparable or unknown; only proven
                relations are reported (a strict partial order).
 6. Registry    the classes, templates over metavariables with stable ids, checked
                at import; their order CLASS_ORDER.
@@ -31,7 +31,7 @@ Variables
 ---------
 A variable is a single lowercase letter, with the meaning stated in the problem
 description ("Variables for the complexity:"). Variables are never renamed and
-grow independently: O(n) and O(m) are different, and their relation is unknown.
+grow independently: O(n) and O(m) are different, and they are incomparable.
 """
 
 import decimal
@@ -1016,9 +1016,10 @@ def form_text(form: FrozenSet[Term]) -> str:
 #   equivalent  f and g are the same normal form
 #   lower       f = O(g) is proven (contained_in), and g = O(f) is proven false (not_contained_in)
 #   higher      the reverse
-#   unknown     anything else, e.g. O(n) and O(m)
+#   incomparable  f = O(g) and g = O(f) are both proven false (not_contained_in), e.g. O(n) and O(m)
+#   unknown     anything else, e.g. O(n*m) and O(n^2+m)
 #
-# With one variable this is complete: the outcome is never unknown.
+# With one variable this is complete: the outcome is never incomparable or unknown.
 
 def contained_in(f: FrozenSet[Term], g: FrozenSet[Term]) -> bool:
     """
@@ -1087,13 +1088,15 @@ def not_contained_in(f: FrozenSet[Term], g: FrozenSet[Term]) -> bool:
 
 
 def relation(f: FrozenSet[Term], g: FrozenSet[Term]) -> str:
-    """How two normal forms relate: "equivalent", "lower", "higher" or "unknown" (see above)."""
+    """How two normal forms relate: "equivalent", "lower", "higher", "incomparable" or "unknown" (see above)."""
     if f == g:
         return "equivalent"
     if contained_in(f, g) and not_contained_in(g, f):
         return "lower"
     if contained_in(g, f) and not_contained_in(f, g):
         return "higher"
+    if not_contained_in(f, g) and not_contained_in(g, f):
+        return "incomparable"
     return "unknown"
 
 
@@ -1238,7 +1241,7 @@ def _check_registry() -> Dict[Tuple[int, int], str]:
 
 # _CLASS_RELATIONS[(a, b)] is relation(template a, template b) under the shared
 # binding, e.g. (4, 7): "lower", O(α) below O(α^2); (12, 19): "lower" by the
-# cross-term lemma; (7, 12): "unknown", O(α^2) vs O(α*β).
+# cross-term lemma; (7, 12): "incomparable", O(α^2) vs O(α*β).
 _CLASS_RELATIONS: Dict[Tuple[int, int], str] = _check_registry()
 
 # The strict partial order of the classes: (a, b) in CLASS_ORDER iff O(template a) < O(template b) is proven.
@@ -1322,7 +1325,7 @@ def classify(text: Optional[str]) -> Complexity:
 
 def compare(a: Complexity, b: Complexity) -> str:
     """
-    How two legal complexities relate: "equivalent", "lower", "higher" or "unknown" (see relation).
+    How two legal complexities relate: "equivalent", "lower", "higher", "incomparable" or "unknown" (see relation).
 
     Raises:
         ValueError: if a or b is not legal.

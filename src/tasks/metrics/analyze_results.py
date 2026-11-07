@@ -3,12 +3,13 @@ Analyze the finished runs of an experiment, for both tasks, and draw figures.
 
 For every full run in an experiment folder (smoke tests excluded),
 data/results/<round>/<date>_<experiment>/<task>/<model>/<folder>/, each answer gets one
-of six outcomes against its ground truth (the solution's label in code complexity
+of seven outcomes against its ground truth (the solution's label in code complexity
 prediction, the best known complexity in problem complexity prediction):
     equivalent    the same normal form: correct (pass_at_1 = 100)
     higher        legal, and proven to grow strictly faster: an overestimate
     lower         legal, and proven to grow strictly slower: an underestimate (in
                   problem complexity prediction, a claim to beat the best known)
+    incomparable  legal, and proven that neither is O() of the other (e.g. other variables)
     unknown       legal and wrong, with no relation proven
     parse error   not an expression of the grammar
     unsupported   in the grammar, but outside the fragment F (or log(1), or a
@@ -160,11 +161,12 @@ def load_runs(experiment_dir: Path, task: str) -> List[Run]:
 # 2. Outcomes
 # ===========================================================================
 
-OUTCOMES = ["equivalent", "higher", "lower", "unknown", "parse error", "unsupported"]
+OUTCOMES = ["equivalent", "higher", "lower", "incomparable", "unknown", "parse error", "unsupported"]
 OUTCOME_COLORS = {
     "equivalent": "#2e7d32",
     "higher": "#ef6c00",
     "lower": "#ffb74d",
+    "incomparable": "#90a4ae",
     "unknown": "#d7ccc8",
     "parse error": "#c62828",
     "unsupported": "#6a1b9a",
@@ -173,11 +175,13 @@ OUTCOME_COLORS = {
 OUTCOME_LABELS = {
     "code_complexity_prediction": {
         "equivalent": "correct", "higher": "higher (overestimate)", "lower": "lower (underestimate)",
-        "unknown": "unknown (e.g. other variables)", "parse error": "parse error", "unsupported": "unsupported",
+        "incomparable": "incomparable (e.g. other variables)", "unknown": "unknown",
+        "parse error": "parse error", "unsupported": "unsupported",
     },
     "problem_complexity_prediction": {
         "equivalent": "correct (= best known)", "higher": "higher than best known", "lower": "lower than best known",
-        "unknown": "unknown (e.g. other variables)", "parse error": "parse error", "unsupported": "unsupported",
+        "incomparable": "incomparable (e.g. other variables)", "unknown": "unknown",
+        "parse error": "parse error", "unsupported": "unsupported",
     },
 }
 

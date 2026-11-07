@@ -224,12 +224,13 @@ known complexity (`predicted_vs_best`, from `compare_to_best`):
 | `equivalent` | correct: the same normal form |
 | `lower` | proven to grow strictly slower than the best known complexity: usually the model claims a better solution than any known one |
 | `higher` | proven to grow strictly faster |
-| `unknown` | no relation proven, e.g. different variables |
+| `incomparable` | proven that neither grows within O() of the other, e.g. different variables |
+| `unknown` | no relation proven |
 | `parse error` | not in the grammar |
 | `unsupported` | in the grammar, but outside the fragment F |
 
 The analysis ([metrics/analyze_results.py](metrics/analyze_results.py)) puts every answer of both tasks in these
-six outcomes, against the label in code complexity prediction.
+seven outcomes, against the label in code complexity prediction.
 
 ## Output files
 

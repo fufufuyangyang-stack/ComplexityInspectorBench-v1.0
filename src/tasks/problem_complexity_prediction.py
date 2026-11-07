@@ -111,8 +111,9 @@ def compare_to_best(predicted: Complexity, best: Complexity) -> str:
         in the grammar but outside the fragment F), or the relation proven by
         compare(): "equivalent" (the same normal form), "lower" (grows strictly
         slower than the best known: the model claims a better solution exists),
-        "higher" (grows strictly faster) or "unknown" (no relation proven, e.g.
-        different variables).
+        "higher" (grows strictly faster), "incomparable" (proven that neither
+        is O() of the other, e.g. different variables) or
+        "unknown" (no relation proven).
     """
     if predicted.class_id == PARSE_ERROR_ID:
         return "parse error"

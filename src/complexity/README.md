@@ -130,7 +130,8 @@ powers of the variables (alphabetically), their logs, then the exponentials by p
 - **equivalent:** the same normal form;
 - **lower:** f = O(g) is proven (every term of f is 1, below a term of g, or caught by the cross-term lemma) and
   g = O(f) is proven false; **higher:** the reverse;
-- **unknown:** anything else, e.g. `O(n)` and `O(m)`.
+- **incomparable:** f = O(g) and g = O(f) are both proven false, e.g. `O(n)` and `O(m)`;
+- **unknown:** anything else, e.g. `O(n*m)` and `O(n^2+m)`.
 
 Terms are compared exactly: with the same exponentials, by (power, log power) of each variable,
 lexicographically; with other exponentials, only when one variable is involved, by the highest power of n whose
@@ -143,9 +144,9 @@ m = n^2).
 ## What is guaranteed
 
 - **One variable:** two expressions get the same normal form if and only if they are Θ-equivalent, and the order
-  is total (never unknown). Every term is Θ of n^a * log(n)^b * prod B_r^(n^r), these terms are totally ordered,
+  is total (never incomparable or unknown). Every term is Θ of n^a * log(n)^b * prod B_r^(n^r), these terms are totally ordered,
   and a sum is Θ of its largest term.
-- **Several variables:** sound (no false "equivalent", "lower" or "higher"), deterministic and idempotent, but
+- **Several variables:** sound (no false "equivalent", "lower", "higher" or "incomparable"), deterministic and idempotent, but
   incomplete: Θ-equivalent expressions get the same normal form when every dominated term is below one term or
   caught by the cross-term lemma. The first gap is `O(n^2*m+n^3+n*m^2)`, whose term n^2*m is dominated by the
   others only in a weighted combination; it stays, and the expression is "unknown" against `O(n^3+n*m^2)`.
@@ -163,7 +164,8 @@ truth = classify("O(n*log(n))")
 answer.same_as(truth)                                # True: scored as correct
 compare(classify("O(m+n)"), classify("O(m^2+n)"))    # "lower"
 compare(classify("O(m*n)"), classify("O(m^2+n^2)"))  # "lower" (cross-term lemma)
-compare(classify("O(n^2)"), classify("O(m^2)"))      # "unknown"
+compare(classify("O(n^2)"), classify("O(m^2)"))      # "incomparable"
+compare(classify("O(n*m)"), classify("O(n^2+m)"))    # "unknown"
 classify("O(n log n)").error             # "expected ')', found 'log' at position 4 in 'O(n log n)'"
 classify("O(log(log(n)))").class_id      # -2 (unsupported)
 ```

@@ -245,6 +245,18 @@ licensed under CC BY 4.0.
 
 ## Citation 📚
 
+If you use ComplexityInspector(Bench), please cite:
+
+```
+@inproceedings{fu2027sound,
+      title={Sound Asymptotic Comparison Engine for Benchmarking {LLM} Complexity Predictions},
+      author={Yang Fu and Soheb Khan},
+      booktitle={Proceedings of the 4th International Workshop on Large Language Models for Code (LLM4Code 2027), co-located with ICSE 2027},
+      year={2027},
+      note={To appear},
+}
+```
+
 The problems, solutions and original labels come from BigO(Bench):
 
 ```

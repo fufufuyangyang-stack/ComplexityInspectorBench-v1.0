@@ -224,9 +224,11 @@ python src/tasks/metrics/analyze_results.py llm4code-v6 --out_dir <folder>     #
 ## License ⚖️
 
 Everything in this repository, code and data, is licensed under CC BY-NC 4.0 (see [LICENSE.md](LICENSE.md)),
-the license of BigO(Bench), from which part of the code and all the data are derived. The files derived from
-BigO(Bench) keep its copyright notice ("Copyright (c) Meta Platforms, Inc. and affiliates"); the files
-without it are new.
+the license of BigO(Bench), from which part of the code and all the data are derived. Some files contain code
+adapted from BigO(Bench) (Copyright (c) Meta Platforms, Inc. and affiliates): `create_eval_env.sh`,
+`src/tasks/base_task.py`, `src/tasks/code_complexity_prediction.py`,
+`src/tasks/problem_complexity_prediction.py`, `src/tasks/runner.py`, `src/tasks/utils.py` and
+`src/tasks/metrics/score_code_run.py`. The other files are new.
 
 Changes made to BigO(Bench):
 

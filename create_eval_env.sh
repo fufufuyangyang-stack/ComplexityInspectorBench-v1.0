@@ -1,11 +1,4 @@
 #!/usr/bin/env bash
-
-# Copyright (c) Meta Platforms, Inc. and affiliates.
-# All rights reserved.
-#
-# This source code is licensed under the license found in the
-# LICENSE file in the root directory of this source tree.
-
 # Create the conda environment of the evaluation harness (both prediction tasks).
 #
 # Usage: bash create_eval_env.sh [env_name]   (default env_name: bigobench-eval)
